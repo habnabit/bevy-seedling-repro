@@ -1,0 +1,35 @@
+[package]
+name = "sound-repro"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+bevy_seedling = "0.7.0"
+
+[dependencies.bevy]
+version = "0.18.0"
+default-features = false
+features = [
+    "reflect_auto_register",
+
+    # 2d
+    "2d_bevy_render",
+    "default_app",
+    "picking",
+    "scene",
+
+    # ui
+    "ui_api",
+    "ui_bevy_render",
+
+    # default_platform
+    "android-game-activity",
+    "bevy_gilrs",
+    "bevy_winit",
+    "multi_threaded",
+    "std",
+    "sysinfo_plugin",
+    "wayland",
+    "webgl2",
+    "x11",
+]
