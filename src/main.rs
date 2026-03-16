@@ -82,7 +82,7 @@ fn init_sounds(mut commands: Commands, assets: Res<AssetServer>) {
 }
 
 fn sound_done(trigger: On<PlaybackCompletion>) {
-    tracing::info!(?trigger, "sound done");
+    info!(?trigger, "sound done");
 }
 
 fn sound_demo(mut commands: Commands, time: Res<Time>, mut timer: Local<Option<Timer>>) {
@@ -109,7 +109,7 @@ mod separate {
             observer::On,
             system::{Commands, Res},
         },
-        prelude::SpawnRelated,
+        prelude::{SpawnRelated, info},
     };
     use bevy_seedling::prelude::*;
 
@@ -125,7 +125,7 @@ mod separate {
                 continue;
             };
 
-            tracing::info!(?spec, "PlaySound");
+            info!(?spec, "PlaySound");
 
             commands.spawn((
                 SamplePlayer::new(assets.load(spec.soundData)),
